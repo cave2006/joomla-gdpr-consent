@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>PLG_SYSTEM_EASYCONSENT</name>
+	<author>Sergey Cave Lebedev</author>
+	<creationDate>February 2026</creationDate>
+	<copyright>Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.</copyright>
+	<license>GNU/GPL license: https://www.gnu.org/copyleft/gpl.html</license>
+	<authorEmail>cave2006@ya.ru</authorEmail>
+	<authorUrl>https://cavedesign.ru</authorUrl>
+	<version>__DEPLOY_VERSION__</version>
+	<description>PLG_SYSTEM_EASYCONSENT_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\System\Easyconsent</namespace>
+	<scriptfile>script.php</scriptfile>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_system_easyconsent.ini</language>
+		<language tag="en-GB">en-GB/plg_system_easyconsent.sys.ini</language>
+		<language tag="ru-RU">ru-RU/plg_system_easyconsent.ini</language>
+		<language tag="ru-RU">ru-RU/plg_system_easyconsent.sys.ini</language>
+	</languages>
+	<files>
+		<folder>services</folder>
+		<folder plugin="easyconsent">src</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" addfieldprefix="Joomla\Component\Content\Administrator\Field">
+				<field name="privacy_article" type="modal_article"
+					   label="PLG_SYSTEM_EASYCONSENT_FIELD_ARTICLE_LABEL"
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_ARTICLE_DESC"
+					   select="true"
+					   new="true"
+					   edit="true"
+					   clear="true"
+					   filter="integer"
+					   showon="privacy_type:article"
+					   required="true"/>
+
+				<field name="framework" type="list"
+					   default="bs5"
+					   label="PLG_SYSTEM_EASYCONSENT_FIELD_FRAMEWORK_LABEL"
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_FRAMEWORK_DESC">
+					<option value="bs5">PLG_SYSTEM_EASYCONSENT_OPTION_BOOTSTRAP</option>
+					<option value="uikit3">PLG_SYSTEM_EASYCONSENT_OPTION_UIKIT</option>
+					<option value="none">PLG_SYSTEM_EASYCONSENT_OPTION_NONE</option>
+				</field>
+
+				<field name="target_forms" type="list"
+					   multiple="true"
+					   layout="joomla.form.field.list-fancy-select"
+					   label="PLG_SYSTEM_EASYCONSENT_FIELD_TARGETS_LABEL"
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_TARGETS_DESC">
+					<option value="com_users.login">PLG_SYSTEM_EASYCONSENT_TARGET_LOGIN</option>
+					<option value="com_users.registration">PLG_SYSTEM_EASYCONSENT_TARGET_REGISTRATION</option>
+					<option value="com_users.remind">PLG_SYSTEM_EASYCONSENT_TARGET_REMIND</option>
+					<option value="com_users.reset_request">PLG_SYSTEM_EASYCONSENT_TARGET_RESET</option>
+					<option value="com_users.reset_confirm">PLG_SYSTEM_EASYCONSENT_TARGET_CONFIRM</option>
+					<option value="com_contact.contact">PLG_SYSTEM_EASYCONSENT_TARGET_CONTACT</option>
+				</field>
+				<field name="custom_target_forms" type="textarea"
+					   label="PLG_SYSTEM_EASYCONSENT_FIELD_CUSTOM_TARGETS_LABEL"
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_TARGETS_DESC"/>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="joomla-gdpr-consent">
+			https://sovmart.ru/update?element=plg_system_easyconsent
+		</server>
+	</updateservers>
+</extension>
