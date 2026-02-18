@@ -8,7 +8,7 @@
     {
       "name": "plg_system_easyconsent.consent",
       "type": "style",
-      "uri": "plg_system_easyconsent/consent.css",
+      "uri": "plg_system_easyconsent/css/consent.css",
       "version": "1.0.0"
     }
   ]

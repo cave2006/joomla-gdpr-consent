@@ -5,13 +5,13 @@ namespace Joomla\Plugin\System\Easyconsent\Extension;
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Form\Form;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
 use Joomla\Registry\Registry;
-use Psr\Log\LoggerAwareTrait;
 
 /**
  * Easy GDPR Consent plugin.
@@ -22,8 +22,6 @@ use Psr\Log\LoggerAwareTrait;
  */
 class Easyconsent extends CMSPlugin implements SubscriberInterface
 {
-	use LoggerAwareTrait;
-
 	/**
 	 * Load the language file on instantiation.
 	 *
@@ -136,9 +134,10 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 
 		if (!$articleId)
 		{
-			$this->logger->warning(
-				'Easyconsent: Privacy article not configured',
-				['category' => 'easyconsent', 'form' => $formName]
+			Log::add(
+				'Easyconsent: Privacy article not configured for form ' . $formName,
+				Log::WARNING,
+				'easyconsent'
 			);
 
 			return;
@@ -191,13 +190,10 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 		}
 		catch (\Exception $e)
 		{
-			$this->logger->error(
-				'Easyconsent: Failed to load form XML',
-				[
-					'category'  => 'easyconsent',
-					'form'      => $formName,
-					'exception' => $e->getMessage(),
-				]
+			Log::add(
+				'Easyconsent: Failed to load form XML - ' . $e->getMessage(),
+				Log::ERROR,
+				'easyconsent'
 			);
 		}
 	}
