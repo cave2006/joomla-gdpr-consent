@@ -2,12 +2,9 @@
 /**
  * Layout for Pure HTML (No Framework) using native <dialog>
  *
- * Note: This layout requires the consent-modal.js and consent.css files
- * to be loaded in the document head. Use WebAssetManager to include them:
- *
- * $wa = $app->getDocument()->getWebAssetManager();
- * $wa->useStyle('plg_system_easyconsent.consent')
- *    ->useScript('plg_system_easyconsent.consent-modal');
+ * Note: This layout uses inline JavaScript for opening/closing the dialog.
+ * The consent.css file provides styling for the dialog element.
+ * WebAssetManager is used to load the CSS in modal mode.
  */
 
 defined('_JEXEC') or die;
@@ -42,8 +39,11 @@ if ($displayType === 'modal')
 	// Уникальный ID для диалога
 	$dialogId = 'gdpr-dialog-' . $id;
 
-	// Ссылка-триггер с data-атрибутом вместо inline JS (CSP compliant)
-	$linkHtml = '<a href="#" class="gdpr-modal-trigger" data-dialog-id="' . $dialogId . '">' . $linkText . '</a>';
+	// Ссылка-триггер с inline JS для открытия <dialog>
+	// Используем json_encode для безопасного экранирования в JS-контексте
+	$dialogIdSafe = json_encode($dialogId, JSON_HEX_APOS | JSON_HEX_QUOT);
+	$onclick = 'document.getElementById(' . $dialogIdSafe . ').showModal(); event.preventDefault(); event.stopPropagation();';
+	$linkHtml = '<a href="#" onclick="' . htmlspecialchars($onclick, ENT_QUOTES, 'UTF-8') . '">' . $linkText . '</a>';
 
 	// HTML Диалога
 	ob_start();
@@ -51,7 +51,7 @@ if ($displayType === 'modal')
 	<dialog id="<?php echo $dialogId; ?>" class="gdpr-dialog">
 		<div class="gdpr-dialog-header">
 			<h3><?php echo $linkText; ?></h3>
-			<button type="button" class="gdpr-dialog-close" aria-label="<?php echo Text::_('JLIB_HTML_BEHAVIOR_CLOSE'); ?>">
+			<button type="button" class="gdpr-dialog-close" aria-label="<?php echo Text::_('JLIB_HTML_BEHAVIOR_CLOSE'); ?>" onclick="this.closest('dialog').close()">
 				&times;
 			</button>
 		</div>
@@ -71,7 +71,7 @@ else
 $labelHtml = sprintf($textPre, $linkHtml);
 $star = !empty($field['required']) ? ' <span class="star" aria-hidden="true">*</span>' : '';
 
-// Register and use web assets for 'none' framework mode
+// Register and use web assets for 'none' framework mode (modal only)
 if ($displayType === 'modal')
 {
 	$app = Factory::getApplication();
@@ -82,14 +82,7 @@ if ($displayType === 'modal')
 		$wa->registerStyle('plg_system_easyconsent.consent', 'plg_system_easyconsent/consent.css');
 	}
 
-	if (!$wa->assetExists('script', 'plg_system_easyconsent.consent-modal'))
-	{
-		$wa->registerScript('plg_system_easyconsent.consent-modal', 'plg_system_easyconsent/consent-modal.js')
-			->addDependency('core');
-	}
-
-	$wa->useStyle('plg_system_easyconsent.consent')
-		->useScript('plg_system_easyconsent.consent-modal');
+	$wa->useStyle('plg_system_easyconsent.consent');
 }
 ?>
 
