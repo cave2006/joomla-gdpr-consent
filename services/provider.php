@@ -3,10 +3,10 @@
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
+use Joomla\CMS\Factory;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
-use Joomla\CMS\Application\ApplicationInterface;
 use Joomla\Plugin\System\Easyconsent\Extension\Easyconsent;
 
 return new class implements ServiceProviderInterface {
@@ -28,7 +28,7 @@ return new class implements ServiceProviderInterface {
 					$container->get('config')->get('plugins.easyconsent', [])
 				);
 
-				$plugin->setApplication($container->get(ApplicationInterface::class));
+				$plugin->setApplication(Factory::getApplication());
 
 				return $plugin;
 			}

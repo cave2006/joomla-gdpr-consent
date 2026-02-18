@@ -24,7 +24,6 @@
 	<media destination="plg_system_easyconsent" folder="media/plg_system_easyconsent">
 		<file>joomla.asset.json</file>
 		<folder>css</folder>
-		<folder>js</folder>
 	</media>
 	<config>
 		<fields name="params">
