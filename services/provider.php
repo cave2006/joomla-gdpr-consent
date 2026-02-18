@@ -3,11 +3,11 @@
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
-use Joomla\CMS\Factory;
-use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\CMS\Extension\Service\Provider\PluginDispatcher;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
+use Joomla\CMS\Application\ApplicationInterface;
 use Joomla\Plugin\System\Easyconsent\Extension\Easyconsent;
 
 return new class implements ServiceProviderInterface {
@@ -21,20 +21,20 @@ return new class implements ServiceProviderInterface {
 	 */
 	public function register(Container $container)
 	{
-		$container->set(PluginInterface::class,
-			function (Container $container) {
-				// Create plugin class
-				$subject = $container->get(DispatcherInterface::class);
-				$config  = (array) PluginHelper::getPlugin('system', 'easyconsent');
-				$plugin  = new Easyconsent($subject, $config);
+		$container->registerServiceProvider(new PluginDispatcher('\\Joomla\\Plugin\\System\\Easyconsent'));
 
-				// Set application
-				$app = Factory::getApplication();
-				$plugin->setApplication($app);
+		$container->set(
+			PluginInterface::class,
+			function (Container $container) {
+				$plugin = new Easyconsent(
+					$container->get(DispatcherInterface::class),
+					$container->get('config')->get('plugins.easyconsent', [])
+				);
+
+				$plugin->setApplication($container->get(ApplicationInterface::class));
 
 				return $plugin;
 			}
 		);
 	}
 };
-

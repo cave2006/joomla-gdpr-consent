@@ -6,28 +6,64 @@ namespace Joomla\Plugin\System\Easyconsent\Extension;
 
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Plugin\CMSPlugin;
-use Joomla\Event\Event;
-use Joomla\Event\SubscriberInterface;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
+use Joomla\Event\Event;
+use Joomla\Event\SubscriberInterface;
+use Psr\Log\LoggerAwareTrait;
+use Psr\Log\LoggerInterface;
 
-final class EasyConsent extends CMSPlugin implements SubscriberInterface
+/**
+ * Easy GDPR Consent plugin.
+ *
+ * Adds a mandatory consent checkbox to Joomla forms for GDPR compliance.
+ *
+ * @since  1.0.0
+ */
+class Easyconsent extends CMSPlugin implements SubscriberInterface
 {
+	use LoggerAwareTrait;
+
 	/**
 	 * Load the language file on instantiation.
 	 *
 	 * @var    bool
 	 *
-	 * @since  __DEPLOY_VERSION__
+	 * @since  1.0.0
 	 */
 	protected $autoloadLanguage = true;
+
+	/**
+	 * Cached privacy URLs to avoid repeated route generation.
+	 *
+	 * @var    array
+	 *
+	 * @since  1.0.0
+	 */
+	private static array $cachedPrivacyUrls = [];
+
+	/**
+	 * Mapping of form names to fieldset names.
+	 *
+	 * @var    array
+	 *
+	 * @since  1.0.0
+	 */
+	private const FIELDSET_MAP = [
+		'com_users.reset_request' => 'default',
+		'com_users.reset_confirm' => 'default',
+		'com_users.registration'  => 'default',
+		'com_users.remind'        => 'default',
+		'com_users.login'         => 'credentials',
+		'com_contact.contact'     => 'contact',
+	];
 
 	/**
 	 * Returns an array of events this subscriber will listen to.
 	 *
 	 * @return  array
 	 *
-	 * @since   __DEPLOY_VERSION__
+	 * @since   1.0.0
 	 */
 	public static function getSubscribedEvents(): array
 	{
@@ -37,15 +73,20 @@ final class EasyConsent extends CMSPlugin implements SubscriberInterface
 	}
 
 	/**
-	 * Method add consent checkbox
-	 * @param   Event  $event
+	 * Adds GDPR consent checkbox to specified forms.
 	 *
-	 * @return void
-	 * @since __DEPLOY_VERSION__
+	 * @param   Event  $event  The event arguments.
+	 *
+	 * @return  void
+	 *
+	 * @since   1.0.0
 	 */
 	public function onContentPrepareForm(Event $event): void
 	{
-		if ($this->getApplication()->isClient('administrator'))
+		$app = $this->getApplication();
+
+		// Skip in administrator area
+		if ($app->isClient('administrator'))
 		{
 			return;
 		}
@@ -57,35 +98,38 @@ final class EasyConsent extends CMSPlugin implements SubscriberInterface
 			return;
 		}
 
-		$targetForms = (array) $this->params->get('target_forms', []);
-		$customRaw = (string) $this->params->get('custom_target_forms', '');
+		// Get target forms from plugin configuration
+		$targetForms = $this->getTargetForms();
 
-		if ($customRaw !== '')
-		{
-			$customList = preg_split('/[\s,]+/', $customRaw, -1, PREG_SPLIT_NO_EMPTY);
+		$formName = $form->getName();
 
-			$targetForms = array_merge($targetForms, $customList);
-		}
-
-		$formName    = $form->getName();
-
-		if (!in_array($formName, $targetForms, true))
+		if (!\in_array($formName, $targetForms, true))
 		{
 			return;
 		}
 
+		// Get privacy article ID
 		$articleId = (int) $this->params->get('privacy_article');
 
 		if (!$articleId)
 		{
+			$this->logger->warning(
+				'Easyconsent: Privacy article not configured',
+				['category' => 'easyconsent', 'form' => $formName]
+			);
+
 			return;
 		}
 
-		$link  = Route::_('index.php?option=com_content&view=article&id=' . $articleId);
-		$label = Text::sprintf('PLG_SYSTEM_EASYCONSENT_LABEL_HTML', $link);
+		$displayType = $this->params->get('display_type', 'blank');
+		$framework   = $this->params->get('framework', 'bs5');
 
-		$framework = $this->params->get('framework', 'bs5');
-		$class     = 'required';
+		$privacyUrl = $this->getPrivacyUrl($articleId, $displayType);
+
+		$textPre  = Text::_('PLG_SYSTEM_EASYCONSENT_TEXT_PRE');
+		$linkText = Text::_('PLG_SYSTEM_EASYCONSENT_LINK_TEXT');
+
+		$class = 'required';
 
 		if ($framework === 'uikit3')
 		{
@@ -96,32 +140,96 @@ final class EasyConsent extends CMSPlugin implements SubscriberInterface
 			$class .= ' form-check-input';
 		}
 
-		$fieldsetMap = [
-			'com_users.reset_request'  => 'default',
-			'com_users.reset_confirm'  => 'default',
-			'com_users.registration'   => 'default',
-			'com_users.login'          => 'credentials',
-			'com_contact.contact'      => 'contact',
-		];
-
-		$fieldsetName = $fieldsetMap[$formName] ?? 'default';
+		$fieldsetName = self::FIELDSET_MAP[$formName] ?? 'default';
+		$layoutPath   = 'plugins.system.easyconsent.field.' . $framework;
 
 		$xml = '
 				<form>
 				    <fieldset name="' . $fieldsetName . '" addfieldprefix="Joomla\Plugin\System\Easyconsent\Field">
-				        <field name="gdpr_consent" type="consent" 
-				            label="' . htmlspecialchars($label, ENT_QUOTES) . '"
-				            class="' . $class . '"
-				            framework="' . $framework . '"
-				            required="true"
-				            value="1"
-							filter="int"
-							hiddenLabel="true"
-						/>
-				    </fieldset>
+                        <field name="gdpr_consent" type="gdprcheckbox"
+                            layout="' . $layoutPath . '"
+                            class="' . $class . '"
+                            required="true"
+                            value="1"
+                            filter="int"
+                            hiddenLabel="true"
+                            privacy_url="' . htmlspecialchars($privacyUrl, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"
+                            display_type="' . $displayType . '"
+                            text_pre="' . htmlspecialchars($textPre, ENT_QUOTES, 'UTF-8') . '"
+                            link_text="' . htmlspecialchars($linkText, ENT_QUOTES, 'UTF-8') . '"
+                        />
+                    </fieldset>
 				</form>
 				';
 
-		$form->load($xml);
+		try
+		{
+			$form->load($xml);
+		}
+		catch (\Exception $e)
+		{
+			$this->logger->error(
+				'Easyconsent: Failed to load form XML',
+				[
+					'category'  => 'easyconsent',
+					'form'      => $formName,
+					'exception' => $e->getMessage(),
+				]
+			);
+		}
+	}
+
+	/**
+	 * Get merged list of target forms from configuration.
+	 *
+	 * @return  array
+	 *
+	 * @since   1.0.0
+	 */
+	private function getTargetForms(): array
+	{
+		$targetForms = (array) $this->params->get('target_forms', []);
+		$customRaw   = (string) $this->params->get('custom_target_forms', '');
+
+		if ($customRaw !== '')
+		{
+			$customList = preg_split('/[\s,]+/', $customRaw, -1, PREG_SPLIT_NO_EMPTY);
+
+			if (\is_array($customList))
+			{
+				$targetForms = array_merge($targetForms, $customList);
+			}
+		}
+
+		return array_unique($targetForms);
+	}
+
+	/**
+	 * Get cached or generate privacy policy URL.
+	 *
+	 * @param   integer  $articleId    Article ID.
+	 * @param   string   $displayType  Display type (blank or modal).
+	 *
+	 * @return  string
+	 *
+	 * @since   1.0.0
+	 */
+	private function getPrivacyUrl(int $articleId, string $displayType = 'blank'): string
+	{
+		$cacheKey = $articleId . ':' . $displayType;
+
+		if (!isset(self::$cachedPrivacyUrls[$cacheKey]))
+		{
+			$urlParams = 'index.php?option=com_content&view=article&id=' . $articleId;
+
+			if ($displayType === 'modal')
+			{
+				$urlParams .= '&tmpl=component';
+			}
+
+			self::$cachedPrivacyUrls[$cacheKey] = Route::_($urlParams);
+		}
+
+		return self::$cachedPrivacyUrls[$cacheKey];
 	}
 }

@@ -21,6 +21,10 @@
 		<folder>services</folder>
 		<folder plugin="easyconsent">src</folder>
 	</files>
+	<media destination="plg_system_easyconsent" folder="media/plg_system_easyconsent">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
 	<config>
 		<fields name="params">
 			<fieldset name="basic" addfieldprefix="Joomla\Component\Content\Administrator\Field">
@@ -32,7 +36,6 @@
 					   edit="true"
 					   clear="true"
 					   filter="integer"
-					   showon="privacy_type:article"
 					   required="true"/>
 
 				<field name="framework" type="list"
@@ -42,6 +45,14 @@
 					<option value="bs5">PLG_SYSTEM_EASYCONSENT_OPTION_BOOTSTRAP</option>
 					<option value="uikit3">PLG_SYSTEM_EASYCONSENT_OPTION_UIKIT</option>
 					<option value="none">PLG_SYSTEM_EASYCONSENT_OPTION_NONE</option>
+				</field>
+
+				<field name="display_type" type="list"
+					   default="blank"
+					   label="PLG_SYSTEM_EASYCONSENT_FIELD_DISPLAY_TYPE_LABEL"
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_DISPLAY_TYPE_DESC">
+					<option value="blank">PLG_SYSTEM_EASYCONSENT_OPTION_BLANK</option>
+					<option value="modal">PLG_SYSTEM_EASYCONSENT_OPTION_MODAL</option>
 				</field>
 
 				<field name="target_forms" type="list"
@@ -58,10 +69,14 @@
 				</field>
 				<field name="custom_target_forms" type="textarea"
 					   label="PLG_SYSTEM_EASYCONSENT_FIELD_CUSTOM_TARGETS_LABEL"
-					   description="PLG_SYSTEM_EASYCONSENT_FIELD_TARGETS_DESC"/>
+					   description="PLG_SYSTEM_EASYCONSENT_FIELD_CUSTOM_TARGETS_DESC"
+					   filter="raw"/>
 			</fieldset>
 		</fields>
 	</config>
+	<layouts destination="plugins/system/easyconsent" folder="layouts">
+		<folder>field</folder>
+	</layouts>
 	<updateservers>
 		<server type="extension" priority="1" name="joomla-gdpr-consent">
 			https://sovmart.ru/update?element=plg_system_easyconsent

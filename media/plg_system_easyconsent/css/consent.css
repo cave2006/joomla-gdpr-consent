@@ -1,0 +1,88 @@
+/**
+ * Easy GDPR Consent - Dialog Styles
+ *
+ * Minimal styles for native <dialog> elements.
+ * Used in "none" framework mode (no Bootstrap/UIkit).
+ *
+ * @package     Joomla.Plugin
+ * @subpackage  System.easyconsent
+ * @since       1.0.0
+ */
+
+/* Dialog container */
+dialog.gdpr-dialog {
+	border: none;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	padding: 0;
+	max-width: 90vw;
+	width: 600px;
+	max-height: 90vh;
+	background: #fff;
+	margin: auto;
+}
+
+/* Backdrop overlay */
+dialog.gdpr-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+/* Header section */
+.gdpr-dialog-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 15px;
+	border-bottom: 1px solid #eee;
+	background: #f9f9f9;
+}
+
+.gdpr-dialog-header h3 {
+	margin: 0;
+	font-size: 1.1rem;
+	color: #333;
+}
+
+/* Close button */
+.gdpr-dialog-header button,
+.gdpr-dialog-close {
+	background: none;
+	border: none;
+	font-size: 1.5rem;
+	cursor: pointer;
+	line-height: 1;
+	padding: 0 5px;
+	color: #666;
+	transition: color 0.2s ease;
+}
+
+.gdpr-dialog-header button:hover,
+.gdpr-dialog-close:hover {
+	color: #000;
+}
+
+/* Body section */
+.gdpr-dialog-body {
+	padding: 0;
+	height: 60vh;
+	overflow: hidden;
+}
+
+.gdpr-dialog-body iframe {
+	width: 100%;
+	height: 100%;
+	border: none;
+	display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	dialog.gdpr-dialog {
+		max-width: 95vw;
+		width: 95vw;
+	}
+
+	.gdpr-dialog-body {
+		height: 70vh;
+	}
+}
