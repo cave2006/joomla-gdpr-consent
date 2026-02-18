@@ -46,19 +46,23 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 	 * Constructor.
 	 *
 	 * @param   object  $dispatcher  The event dispatcher.
-	 * @param   array   $config      The plugin configuration.
+	 * @param   array   $config      The plugin configuration array.
+	 *                              Contains 'params' key with plugin parameters.
 	 *
 	 * @since   1.0.0
 	 */
 	public function __construct(object $dispatcher, array $config = [])
 	{
-		parent::__construct($dispatcher, $config);
+		// Extract params from config - Joomla stores them in 'params' key
+		$params = $config['params'] ?? [];
 
-		// Ensure params is initialized
-		if (!isset($this->params) || $this->params === null)
+		// Convert to Registry if needed
+		if (!empty($params) && !($params instanceof Registry))
 		{
-			$this->params = new Registry($config['params'] ?? []);
+			$config['params'] = new Registry($params);
 		}
+
+		parent::__construct($dispatcher, $config);
 	}
 
 	/**
@@ -207,12 +211,6 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 	 */
 	private function getTargetForms(): array
 	{
-		// Ensure params is available
-		if (!$this->params instanceof Registry)
-		{
-			return [];
-		}
-
 		$targetForms = (array) $this->params->get('target_forms', []);
 		$customRaw   = (string) $this->params->get('custom_target_forms', '');
 
