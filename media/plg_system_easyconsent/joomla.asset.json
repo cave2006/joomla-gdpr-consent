@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_system_easyconsent",
+  "version": "1.0.0",
+  "description": "Easy GDPR Consent plugin assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_system_easyconsent.consent",
+      "type": "style",
+      "uri": "plg_system_easyconsent/consent.css",
+      "version": "1.0.0"
+    },
+    {
+      "name": "plg_system_easyconsent.consent-modal",
+      "type": "script",
+      "uri": "plg_system_easyconsent/consent-modal.js",
+      "version": "1.0.0",
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "core"
+      ]
+    }
+  ]
+}

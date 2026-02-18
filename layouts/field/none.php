@@ -12,6 +12,7 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 /** @var array $displayData */
@@ -69,6 +70,27 @@ else
 
 $labelHtml = sprintf($textPre, $linkHtml);
 $star = !empty($field['required']) ? ' <span class="star" aria-hidden="true">*</span>' : '';
+
+// Register and use web assets for 'none' framework mode
+if ($displayType === 'modal')
+{
+	$app = Factory::getApplication();
+	$wa  = $app->getDocument()->getWebAssetManager();
+
+	if (!$wa->assetExists('style', 'plg_system_easyconsent.consent'))
+	{
+		$wa->registerStyle('plg_system_easyconsent.consent', 'plg_system_easyconsent/consent.css');
+	}
+
+	if (!$wa->assetExists('script', 'plg_system_easyconsent.consent-modal'))
+	{
+		$wa->registerScript('plg_system_easyconsent.consent-modal', 'plg_system_easyconsent/consent-modal.js')
+			->addDependency('core');
+	}
+
+	$wa->useStyle('plg_system_easyconsent.consent')
+		->useScript('plg_system_easyconsent.consent-modal');
+}
 ?>
 
 	<!-- Вывод чекбокса -->
