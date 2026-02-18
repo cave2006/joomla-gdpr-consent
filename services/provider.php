@@ -3,7 +3,6 @@
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
-use Joomla\CMS\Extension\Service\Provider\PluginDispatcher;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
@@ -21,8 +20,6 @@ return new class implements ServiceProviderInterface {
 	 */
 	public function register(Container $container)
 	{
-		$container->registerServiceProvider(new PluginDispatcher('\\Joomla\\Plugin\\System\\Easyconsent'));
-
 		$container->set(
 			PluginInterface::class,
 			function (Container $container) {

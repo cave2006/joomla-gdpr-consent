@@ -1,13 +1,11 @@
 <?php
-/**
- * @var   array   $displayData  Layout data
- */
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 
+/** @var array $displayData */
 $field       = $displayData;
 $id          = htmlspecialchars($field['id'], ENT_QUOTES, 'UTF-8');
 $name        = htmlspecialchars($field['name'], ENT_QUOTES, 'UTF-8');
