@@ -1,4 +1,11 @@
 <?php
+/*
+ * @package     Joomla.System.Easyconsent
+ * @version     1.0.0
+ * @author      CaveDesign Studio
+ * @copyright   Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.
+ * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
+ */
 
 namespace Joomla\Plugin\System\Easyconsent\Field;
 
@@ -6,30 +13,38 @@ namespace Joomla\Plugin\System\Easyconsent\Field;
 
 use Joomla\CMS\Form\Field\CheckboxField;
 
+/**
+ * GDPR Consent Checkbox Field.
+ *
+ * Custom field type for GDPR consent checkbox with privacy policy link.
+ *
+ * @since  1.0.0
+ */
 class GdprcheckboxField extends CheckboxField
 {
 	/**
-	 * Тип поля (используется в XML как type="gdprcheckbox")
-	 * @var string
+	 * The type of input form field to display.
+	 *
+	 * @var    string
+	 *
+	 * @since  1.0.0
 	 */
 	protected $type = 'gdprcheckbox';
 
 	/**
-	 * Переопределяем метод получения данных для макета.
-	 * Стандартный CheckboxField отбрасывает кастомные атрибуты.
-	 * Мы исправляем это, добавляя все атрибуты из XML в массив данных.
+	 * Method to get the data to be passed to the layout for rendering.
 	 *
 	 * @return  array
+	 *
+	 * @since   1.0.0
 	 */
 	public function getLayoutData(): array
 	{
-		// 1. Получаем стандартные данные (name, id, value, checked...)
 		$data = parent::getLayoutData();
 
-		// 2. Проходим по всем атрибутам XML тега <field>
+		// Add all XML attributes to layout data
 		foreach ($this->element->attributes() as $key => $value)
 		{
-			// Добавляем их в массив, если их там еще нет
 			if (!isset($data[$key]))
 			{
 				$data[$key] = (string) $value;

@@ -1,16 +1,25 @@
 <?php
+/*
+ * @package     Joomla.System.Easyconsent
+ * @version     1.0.0
+ * @author      CaveDesign Studio
+ * @copyright   Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.
+ * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
+ */
+
 /**
- * Layout for UIkit 3 (YOOtheme Pro)
+ * Layout for GDPR Consent Checkbox - UIkit 3
+ *
+ * @var  array  $displayData
+ *
+ * @since  1.0.0
  */
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 
-/** @var array $displayData */
 $field       = $displayData;
-
-// Стандартные атрибуты чекбокса
 $id          = htmlspecialchars($field['id'], ENT_QUOTES, 'UTF-8');
 $name        = htmlspecialchars($field['name'], ENT_QUOTES, 'UTF-8');
 $value       = htmlspecialchars($field['value'] ?? '1', ENT_QUOTES, 'UTF-8');
@@ -18,28 +27,19 @@ $checked     = !empty($field['checked']) ? ' checked' : '';
 $required    = !empty($field['required']) ? ' required aria-required="true"' : '';
 $class       = htmlspecialchars($field['class'] ?? '', ENT_QUOTES, 'UTF-8');
 
-// Кастомные атрибуты из XML (переданные через GdprcheckboxField)
 $privacyUrl  = htmlspecialchars($field['privacy_url'] ?? '#', ENT_QUOTES, 'UTF-8');
 $displayType = htmlspecialchars($field['display_type'] ?? 'blank', ENT_QUOTES, 'UTF-8');
 $textPre     = htmlspecialchars($field['text_pre'] ?? 'I agree to %s', ENT_QUOTES, 'UTF-8');
 $linkText    = htmlspecialchars($field['link_text'] ?? 'Policy', ENT_QUOTES, 'UTF-8');
 
-// Переменная для хранения HTML модального окна (если нужно)
 $modalHtml = '';
-
-// --- ЛОГИКА ОТОБРАЖЕНИЯ (VIEW LOGIC) ---
 
 if ($displayType === 'modal')
 {
-	// Генерируем уникальный ID для модалки
 	$modalId = 'modal-consent-' . $id;
 
-	// Ссылка-триггер (uk-toggle)
-	// event.stopPropagation() обязателен, иначе клик по ссылке переключит чекбокс
 	$linkHtml = '<a href="#' . $modalId . '" uk-toggle onclick="event.stopPropagation();">' . $linkText . '</a>';
 
-	// HTML модального окна
-	// Используем iframe для загрузки статьи (tmpl=component)
 	ob_start();
 	?>
 	<div id="<?php echo $modalId; ?>" class="uk-modal-container" uk-modal>
@@ -61,31 +61,27 @@ if ($displayType === 'modal')
 }
 else
 {
-	// Обычная ссылка в новой вкладке
-	$linkHtml = '<a href="' . $privacyUrl . '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">' . $linkText . '</a>';
+	$linkHtml = '<a href="' . $privacyUrl . '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">'
+		. $linkText . '</a>';
 }
 
-// Формируем итоговый текст лейбла
 $labelHtml = sprintf($textPre, $linkHtml);
-$star = !empty($field['required']) ? ' <span class="star uk-text-danger" aria-hidden="true">*</span>' : '';
-
+$star      = !empty($field['required']) ? ' <span class="star uk-text-danger" aria-hidden="true">*</span>' : '';
 ?>
 
-	<!-- Вывод чекбокса -->
-	<div class="uk-margin-small">
-		<label class="uk-text-small">
-			<input type="checkbox"
-				   name="<?php echo $name; ?>"
-				   id="<?php echo $id; ?>"
-				   value="<?php echo $value; ?>"
-				   class="<?php echo $class; ?>"
-					<?php echo $checked . $required; ?>>
+<div class="uk-margin-small">
+	<label class="uk-text-small">
+		<input type="checkbox"
+			   name="<?php echo $name; ?>"
+			   id="<?php echo $id; ?>"
+			   value="<?php echo $value; ?>"
+			   class="<?php echo $class; ?>"
+				<?php echo $checked . $required; ?>>
 
-			<span class="uk-margin-small-left">
-				<?php echo $labelHtml . $star; ?>
-			</span>
-		</label>
-	</div>
+		<span class="uk-margin-small-left">
+			<?php echo $labelHtml . $star; ?>
+		</span>
+	</label>
+</div>
 
-	<!-- Вывод модального окна (скрыто по умолчанию, UIkit переместит его в конец body) -->
 <?php echo $modalHtml; ?>

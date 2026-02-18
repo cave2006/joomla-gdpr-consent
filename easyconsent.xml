@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="system" method="upgrade">
 	<name>PLG_SYSTEM_EASYCONSENT</name>
-	<author>Sergey Cave Lebedev</author>
+	<author>CaveDesign Studio</author>
 	<creationDate>February 2026</creationDate>
 	<copyright>Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.</copyright>
 	<license>GNU/GPL license: https://www.gnu.org/copyleft/gpl.html</license>
 	<authorEmail>cave2006@ya.ru</authorEmail>
 	<authorUrl>https://cavedesign.ru</authorUrl>
-	<version>__DEPLOY_VERSION__</version>
+	<version>1.0.0</version>
 	<description>PLG_SYSTEM_EASYCONSENT_DESCRIPTION</description>
 	<namespace path="src">Joomla\Plugin\System\Easyconsent</namespace>
 	<scriptfile>script.php</scriptfile>

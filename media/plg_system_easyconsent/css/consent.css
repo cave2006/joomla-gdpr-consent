@@ -1,15 +1,11 @@
-/**
- * Easy GDPR Consent - Dialog Styles
- *
- * Minimal styles for native <dialog> elements.
- * Used in "none" framework mode (no Bootstrap/UIkit).
- *
- * @package     Joomla.Plugin
- * @subpackage  System.easyconsent
- * @since       1.0.0
+/*
+ * @package     Joomla.System.Easyconsent
+ * @version     1.0.0
+ * @author      CaveDesign Studio
+ * @copyright   Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.
+ * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
  */
 
-/* Dialog container */
 dialog.gdpr-dialog {
 	border: none;
 	border-radius: 8px;
@@ -22,12 +18,10 @@ dialog.gdpr-dialog {
 	margin: auto;
 }
 
-/* Backdrop overlay */
 dialog.gdpr-dialog::backdrop {
 	background: rgba(0, 0, 0, 0.5);
 }
 
-/* Header section */
 .gdpr-dialog-header {
 	display: flex;
 	justify-content: space-between;
@@ -43,7 +37,6 @@ dialog.gdpr-dialog::backdrop {
 	color: #333;
 }
 
-/* Close button */
 .gdpr-dialog-header button,
 .gdpr-dialog-close {
 	background: none;
@@ -61,7 +54,6 @@ dialog.gdpr-dialog::backdrop {
 	color: #000;
 }
 
-/* Body section */
 .gdpr-dialog-body {
 	padding: 0;
 	height: 60vh;
@@ -75,7 +67,6 @@ dialog.gdpr-dialog::backdrop {
 	display: block;
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
 	dialog.gdpr-dialog {
 		max-width: 95vw;

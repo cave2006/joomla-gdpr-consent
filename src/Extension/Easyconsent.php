@@ -1,4 +1,11 @@
 <?php
+/*
+ * @package     Joomla.System.Easyconsent
+ * @version     1.0.0
+ * @author      CaveDesign Studio
+ * @copyright   Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.
+ * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
+ */
 
 namespace Joomla\Plugin\System\Easyconsent\Extension;
 

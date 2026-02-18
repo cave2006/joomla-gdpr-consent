@@ -1,4 +1,11 @@
 <?php
+/*
+ * @package     Joomla.System.Easyconsent
+ * @version     1.0.0
+ * @author      CaveDesign Studio
+ * @copyright   Copyright (c) 2026 CaveDesign Studio. All Rights Reserved.
+ * @license     GNU/GPL license: https://www.gnu.org/copyleft/gpl.html
+ */
 
 \defined('_JEXEC') or die;
 
@@ -28,7 +35,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  AdministratorApplication
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected AdministratorApplication $app;
 
@@ -37,7 +44,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var   DatabaseDriver
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected DatabaseDriver $db;
 
@@ -46,7 +53,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  string
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected string $minimumJoomla = '5.0';
 
@@ -55,7 +62,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  string
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected string $minimumPhp = '8.2';
 
@@ -64,7 +71,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  string
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected string $minimumMySQL = '8.0';
 
@@ -73,7 +80,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  string
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected string $minimumMariaDb = '10.0';
 
@@ -82,7 +89,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var string
 				 *
-				 * @since __DEPLOY_VERSION__
+				 * @since 1.0.0
 				 */
 				protected string $constant = "PLG_SYSTEM_EASYCONSENT";
 
@@ -91,7 +98,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @var  array
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected array $updateMethods = [];
 
@@ -100,7 +107,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @param   AdministratorApplication  $app  The application object.
 				 *
-				 * @since __DEPLOY_VERSION__
+				 * @since 1.0.0
 				 */
 				public function __construct(AdministratorApplication $app)
 				{
@@ -115,7 +122,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  boolean  True on success
 				 *
-				 * @since   __DEPLOY_VERSION__
+				 * @since   1.0.0
 				 */
 				public function install(InstallerAdapter $adapter): bool
 				{
@@ -131,7 +138,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  boolean  True on success
 				 *
-				 * @since   __DEPLOY_VERSION__
+				 * @since   1.0.0
 				 */
 				public function update(InstallerAdapter $adapter): bool
 				{
@@ -145,7 +152,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  boolean  True on success
 				 *
-				 * @since   __DEPLOY_VERSION__
+				 * @since   1.0.0
 				 */
 				public function uninstall(InstallerAdapter $adapter): bool
 				{
@@ -160,7 +167,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  boolean  True on success
 				 *
-				 * @since   __DEPLOY_VERSION__
+				 * @since   1.0.0
 				 */
 				public function preflight(string $type, InstallerAdapter $adapter): bool
 				{
@@ -181,7 +188,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  boolean  True on success
 				 *
-				 * @since   __DEPLOY_VERSION__
+				 * @since   1.0.0
 				 */
 				public function postflight(string $type, InstallerAdapter $adapter): bool
 				{
@@ -220,7 +227,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @param   InstallerAdapter  $adapter  Parent object calling object.
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected function enablePlugin(InstallerAdapter $adapter)
 				{
@@ -348,7 +355,7 @@ return new class () implements ServiceProviderInterface {
 				 *
 				 * @return  bool True on success, False on failure.
 				 *
-				 * @since  __DEPLOY_VERSION__
+				 * @since  1.0.0
 				 */
 				protected function checkCompatible(): bool
 				{
