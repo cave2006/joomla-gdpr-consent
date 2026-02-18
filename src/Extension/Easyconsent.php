@@ -10,6 +10,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Registry\Registry;
 use Psr\Log\LoggerAwareTrait;
 
 /**
@@ -40,6 +41,25 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 	 * @since  1.0.0
 	 */
 	private static array $cachedPrivacyUrls = [];
+
+	/**
+	 * Constructor.
+	 *
+	 * @param   object  $dispatcher  The event dispatcher.
+	 * @param   array   $config      The plugin configuration.
+	 *
+	 * @since   1.0.0
+	 */
+	public function __construct(object $dispatcher, array $config = [])
+	{
+		parent::__construct($dispatcher, $config);
+
+		// Ensure params is initialized
+		if (!isset($this->params) || $this->params === null)
+		{
+			$this->params = new Registry($config['params'] ?? []);
+		}
+	}
 
 	/**
 	 * Mapping of form names to fieldset names.
@@ -187,6 +207,12 @@ class Easyconsent extends CMSPlugin implements SubscriberInterface
 	 */
 	private function getTargetForms(): array
 	{
+		// Ensure params is available
+		if (!$this->params instanceof Registry)
+		{
+			return [];
+		}
+
 		$targetForms = (array) $this->params->get('target_forms', []);
 		$customRaw   = (string) $this->params->get('custom_target_forms', '');
 
